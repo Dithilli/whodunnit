@@ -19,7 +19,13 @@ npm run dev
 
 `npm test` runs the unit tests; `npm run build` type-checks and builds.
 
-## Deploy (Vercel)
+## Demo mode (GitHub Pages)
+
+`npm run build:demo` builds a static site with no server and no API key: verdicts are
+made up in the browser (seeded from the photo, so the same photo gets the same answer).
+`.github/workflows/pages.yml` publishes it to GitHub Pages on every push to `main`.
+
+## Deploy the real thing (Vercel)
 
 1. Import the repo in Vercel (or `npx vercel`).
 2. Set `ANTHROPIC_API_KEY` in the project's environment variables.

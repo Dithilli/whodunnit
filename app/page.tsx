@@ -1,13 +1,10 @@
 "use client";
 
 import { useRef, useState } from "react";
+import { fakeClassify, type Verdict } from "@/lib/fakeClassify";
 
-type Verdict = {
-  verdict: "dog" | "human" | "unsure" | "not_poop";
-  confidence: "low" | "medium" | "high";
-  cues: string[];
-  summary: string;
-};
+// Demo builds (GitHub Pages) have no server, so verdicts are made up in the browser.
+const DEMO = process.env.NEXT_PUBLIC_DEMO === "1";
 
 const MAX_SIDE = 1568;
 
@@ -48,6 +45,10 @@ export default function Home() {
     try {
       const { base64, preview } = await toJpegBase64(file);
       setPreview(preview);
+      if (DEMO) {
+        setResult(await fakeClassify(preview));
+        return;
+      }
       const res = await fetch("/api/classify", {
         method: "POST",
         headers: { "content-type": "application/json" },
@@ -145,9 +146,15 @@ export default function Home() {
       )}
 
       <footer>
+        {DEMO && (
+          <p>
+            <strong>Demo mode:</strong> the detective is guessing even harder than usual.
+            Verdicts are made up on your phone, and your photo never leaves it.
+          </p>
+        )}
         <p>
-          It&rsquo;s a guess, not forensics: only a lab test can say for sure. Photos are
-          shrunk and stripped of location data before upload, and nothing is saved.
+          It&rsquo;s a guess, not forensics: only a lab test can say for sure.
+          {!DEMO && " Photos are shrunk and stripped of location data before upload, and nothing is saved."}
         </p>
       </footer>
     </main>
