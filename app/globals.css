@@ -1,0 +1,108 @@
+:root {
+  --bg: #f7f4ee;
+  --fg: #2b2620;
+  --muted: #6f665b;
+  --card: #ffffff;
+  --border: #e4ddd2;
+  --accent: #7a4a1d;
+  --accent-fg: #ffffff;
+  --error: #b3261e;
+  color-scheme: light dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #1b1916;
+    --fg: #f0ebe3;
+    --muted: #a99f92;
+    --card: #26231f;
+    --border: #3a352f;
+    --accent: #d39a5f;
+    --accent-fg: #1b1916;
+    --error: #ff8a80;
+  }
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font: 16px/1.5 ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+main {
+  max-width: 34rem;
+  margin: 0 auto;
+  padding: 2rem 1.25rem 3rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+h1 { font-size: 2.25rem; margin: 0; letter-spacing: -0.02em; }
+.tagline { margin: 0.25rem 0 0; color: var(--muted); }
+
+button {
+  font: inherit;
+  border-radius: 0.75rem;
+  cursor: pointer;
+}
+
+button.primary {
+  border: 0;
+  padding: 1rem;
+  font-size: 1.15rem;
+  font-weight: 600;
+  background: var(--accent);
+  color: var(--accent-fg);
+}
+button.primary:disabled { opacity: 0.6; cursor: progress; }
+
+button.secondary {
+  border: 1px dashed var(--border);
+  background: transparent;
+  color: var(--fg);
+  padding: 0.6rem 0.8rem;
+  width: 100%;
+}
+
+.preview {
+  width: 100%;
+  border-radius: 0.75rem;
+  border: 1px solid var(--border);
+}
+
+.error { color: var(--error); margin: 0; }
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.verdict { display: flex; align-items: center; gap: 0.9rem; }
+.verdict .emoji { font-size: 2.75rem; line-height: 1; }
+.verdict h2 { margin: 0; font-size: 1.5rem; }
+.confidence { margin: 0; color: var(--muted); }
+.summary { margin: 0; }
+
+.card h3 {
+  margin: 0.25rem 0 0;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+}
+.card ul { margin: 0; padding-left: 1.2rem; }
+
+.lab-note { margin: 0.5rem 0 0; font-size: 0.9rem; color: var(--muted); font-style: italic; }
+
+.report { color: var(--accent); font-weight: 600; text-decoration: none; }
+
+footer { color: var(--muted); font-size: 0.85rem; }
